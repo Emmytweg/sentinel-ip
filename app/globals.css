@@ -1,26 +1,107 @@
 @import "tailwindcss";
 
+/* ── Cyber Design Tokens ──────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-primary:    #060a0f;
+  --bg-secondary:  #0a1018;
+  --bg-card:       #0e1621;
+  --bg-border:     #1a2535;
+  --accent-green:  #00ff9d;
+  --accent-cyan:   #00d4ff;
+  --accent-warn:   #f59e0b;
+  --accent-danger: #ef4444;
+  --font-sans:     var(--font-inter), system-ui, sans-serif;
+  --font-mono:     var(--font-mono), 'Courier New', monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ── Base ─────────────────────────────────────────────────── */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html, body { height: 100%; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-primary);
+  color: #e2e8f0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbars ───────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #1a2535; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #243040; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ── Leaflet overrides ────────────────────────────────────── */
+.leaflet-container {
+  background: #060a0f !important;
+  width: 100%;
+  height: 100%;
+}
+.leaflet-control-attribution {
+  background: rgba(6, 10, 15, 0.8) !important;
+  color: #334155 !important;
+  font-size: 9px !important;
+}
+.custom-popup .leaflet-popup-content-wrapper {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+.custom-popup .leaflet-popup-tip { display: none; }
+
+/* ── React Flow overrides ─────────────────────────────────── */
+.react-flow__controls button {
+  background: #0e1621 !important;
+  border-color: #1a2535 !important;
+  color: #64748b !important;
+  fill: #64748b !important;
+}
+.react-flow__controls button:hover {
+  background: #1a2535 !important;
+  color: #00ff9d !important;
+  fill: #00ff9d !important;
+}
+.react-flow__edge-path { stroke-width: 1.5 !important; }
+.react-flow__handle { display: none !important; }
+
+/* ── Marker ping animation ────────────────────────────────── */
+@keyframes ping {
+  75%, 100% { transform: scale(2.5); opacity: 0; }
+}
+
+/* ── Animated scan line ───────────────────────────────────── */
+@keyframes scanline {
+  0% { top: -5%; }
+  100% { top: 105%; }
+}
+.scanline::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(transparent, #00ff9d15, transparent);
+  animation: scanline 4s linear infinite;
+  pointer-events: none;
+}
+
+/* ── Glow utilities ───────────────────────────────────────── */
+.glow-green  { box-shadow: 0 0 20px #00ff9d30, 0 0 40px #00ff9d10; }
+.glow-cyan   { box-shadow: 0 0 20px #00d4ff30, 0 0 40px #00d4ff10; }
+.text-glow   { text-shadow: 0 0 10px currentColor; }
+
+/* ── Noise texture overlay ────────────────────────────────── */
+.noise {
+  position: relative;
+}
+.noise::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0.4;
 }
